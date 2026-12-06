@@ -21,8 +21,10 @@ from dbrownell_EmailTriggers.lib.domain_info import DomainInfo, UserInfo, Script
 
 
 # ----------------------------------------------------------------------
-LOG_FILENAME = Path(__file__).parent.parent.with_suffix(".log")  # Repo root
+_filename = Path(__file__)
+LOG_FILENAME = _filename.parent.parent.parent / _filename.with_suffix(".log").name  # Repo root
 assert (LOG_FILENAME.parent / ".git").is_dir(), LOG_FILENAME.parent
+del _filename
 
 
 # ----------------------------------------------------------------------
