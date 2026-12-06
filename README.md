@@ -75,7 +75,7 @@ python -m dbrownell_EmailTriggers.email_invoker <domain_info_filename> <command>
 
 The raw message (headers, a blank line, then the body) is read from `stdin`. `<command>` is matched against the script names available to the sender; it is not derived from the message itself, so a distinct address can be dedicated to each command.
 
-`email_invoker` never writes to `stdout` and always exits with a return code of zero so that the mail server does not generate bounce messages. Errors are appended to the `src.log` file in the root of this repository, and no response is sent when one occurs. That path is resolved relative to the source file and is verified to be a git clone, so `email_invoker` must be run from a clone rather than from an installed package.
+`email_invoker` never writes to `stdout` and always exits with a return code of zero so that the mail server does not generate bounce messages. Errors are appended to the `email_invoker.log` file in the root of this repository, and no response is sent when one occurs. That path is resolved relative to the source file and is verified to be a git clone, so `email_invoker` must be run from a clone rather than from an installed package.
 
 #### Command line templates
 `command_line_template` is a Python format string. These values are available:
